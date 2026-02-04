@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxm.demo.mapper.DishMapper">
+  <resultMap id="BaseResultMap" type="com.zxm.demo.entity.Dish">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="dish_type" jdbcType="VARCHAR" property="dishType" />
+    <result column="name" jdbcType="VARCHAR" property="name" />
+    <result column="main_ingredients" jdbcType="LONGVARCHAR" property="mainIngredients" />
+    <result column="sub_ingredients" jdbcType="LONGVARCHAR" property="subIngredients" />
+    <result column="production" jdbcType="LONGVARCHAR" property="production" />
+    <result column="cook_skill" jdbcType="VARCHAR" property="cookSkill" />
+    <result column="nutritional_efficacy" jdbcType="LONGVARCHAR" property="nutritionalEfficacy" />
+    <result column="health_tips" jdbcType="LONGVARCHAR" property="healthTips" />
+    <result column="cook_tips" jdbcType="VARCHAR" property="cookTips" />
+    <result column="cook_expand" jdbcType="VARCHAR" property="cookExpand" />
+    <result column="story" jdbcType="LONGVARCHAR" property="story" />
+    <result column="category" jdbcType="VARCHAR" property="category" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, dish_type, name, main_ingredients, sub_ingredients, production, cook_skill, nutritional_efficacy, 
+    health_tips, cook_tips, cook_expand, story, category, created_at, updated_at
+  </sql>
+  
+  <!-- 查询方法保持不变 -->
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from dish
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from dish
+  </select>
+  
+  <!-- 删除方法保持不变 -->
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from dish
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  
+  <!-- 插入方法更新 -->
+  <insert id="insert" parameterType="com.zxm.demo.entity.Dish">
+    insert into dish (id, dish_type, name, 
+      main_ingredients, sub_ingredients, production, 
+      cook_skill, nutritional_efficacy, health_tips, 
+      cook_tips, cook_expand, story, 
+      category, created_at, updated_at)
+    values (#{id,jdbcType=INTEGER}, #{dishType,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, 
+      #{mainIngredients,jdbcType=LONGVARCHAR}, #{subIngredients,jdbcType=LONGVARCHAR}, #{production,jdbcType=LONGVARCHAR}, 
+      #{cookSkill,jdbcType=VARCHAR}, #{nutritionalEfficacy,jdbcType=LONGVARCHAR}, #{healthTips,jdbcType=LONGVARCHAR}, 
+      #{cookTips,jdbcType=VARCHAR}, #{cookExpand,jdbcType=VARCHAR}, #{story,jdbcType=LONGVARCHAR}, 
+      #{category,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP})
+  </insert>
+  
+  <insert id="insertSelective" parameterType="com.zxm.demo.entity.Dish">
+    insert into dish
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="dishType != null">
+        dish_type,
+      </if>
+      <if test="name != null">
+        name,
+      </if>
+      <if test="mainIngredients != null">
+        main_ingredients,
+      </if>
+      <if test="subIngredients != null">
+        sub_ingredients,
+      </if>
+      <if test="production != null">
+        production,
+      </if>
+      <if test="cookSkill != null">
+        cook_skill,
+      </if>
+      <if test="nutritionalEfficacy != null">
+        nutritional_efficacy,
+      </if>
+      <if test="healthTips != null">
+        health_tips,
+      </if>
+      <if test="cookTips != null">
+        cook_tips,
+      </if>
+      <if test="cookExpand != null">
+        cook_expand,
+      </if>
+      <if test="story != null">
+        story,
+      </if>
+      <if test="category != null">
+        category,
+      </if>
+      <if test="createdAt != null">
+        created_at,
+      </if>
+      <if test="updatedAt != null">
+        updated_at,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=INTEGER},
+      </if>
+      <if test="dishType != null">
+        #{dishType,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="mainIngredients != null">
+        #{mainIngredients,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="subIngredients != null">
+        #{subIngredients,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="production != null">
+        #{production,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="cookSkill != null">
+        #{cookSkill,jdbcType=VARCHAR},
+      </if>
+      <if test="nutritionalEfficacy != null">
+        #{nutritionalEfficacy,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="healthTips != null">
+        #{healthTips,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="cookTips != null">
+        #{cookTips,jdbcType=VARCHAR},
+      </if>
+      <if test="cookExpand != null">
+        #{cookExpand,jdbcType=VARCHAR},
+      </if>
+      <if test="story != null">
+        #{story,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="category != null">
+        #{category,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  
+  <!-- 更新方法更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.zxm.demo.entity.Dish">
+    update dish
+    <set>
+      <if test="dishType != null">
+        dish_type = #{dishType,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="mainIngredients != null">
+        main_ingredients = #{mainIngredients,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="subIngredients != null">
+        sub_ingredients = #{subIngredients,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="production != null">
+        production = #{production,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="cookSkill != null">
+        cook_skill = #{cookSkill,jdbcType=VARCHAR},
+      </if>
+      <if test="nutritionalEfficacy != null">
+        nutritional_efficacy = #{nutritionalEfficacy,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="healthTips != null">
+        health_tips = #{healthTips,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="cookTips != null">
+        cook_tips = #{cookTips,jdbcType=VARCHAR},
+      </if>
+      <if test="cookExpand != null">
+        cook_expand = #{cookExpand,jdbcType=VARCHAR},
+      </if>
+      <if test="story != null">
+        story = #{story,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="category != null">
+        category = #{category,jdbcType=VARCHAR},
+      </if>
+      <if test="createdAt != null">
+        created_at = #{createdAt,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedAt != null">
+        updated_at = #{updatedAt,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  
+  <update id="updateByPrimaryKey" parameterType="com.zxm.demo.entity.Dish">
+    update dish
+    set dish_type = #{dishType,jdbcType=VARCHAR},
+      name = #{name,jdbcType=VARCHAR},
+      main_ingredients = #{mainIngredients,jdbcType=LONGVARCHAR},
+      sub_ingredients = #{subIngredients,jdbcType=LONGVARCHAR},
+      production = #{production,jdbcType=LONGVARCHAR},
+      cook_skill = #{cookSkill,jdbcType=VARCHAR},
+      nutritional_efficacy = #{nutritionalEfficacy,jdbcType=LONGVARCHAR},
+      health_tips = #{healthTips,jdbcType=LONGVARCHAR},
+      cook_tips = #{cookTips,jdbcType=VARCHAR},
+      cook_expand = #{cookExpand,jdbcType=VARCHAR},
+      story = #{story,jdbcType=LONGVARCHAR},
+      category = #{category,jdbcType=VARCHAR},
+      created_at = #{createdAt,jdbcType=TIMESTAMP},
+      updated_at = #{updatedAt,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

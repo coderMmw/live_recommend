@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxm.demo.mapper.SolarTermMapper">
+  <resultMap id="BaseResultMap" type="com.zxm.demo.entity.SolarTerm">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="name" jdbcType="VARCHAR" property="name" />
+    <result column="term_season" jdbcType="VARCHAR" property="termSeason" />
+    <result column="health_tip" jdbcType="LONGVARCHAR" property="healthTip" />
+    <result column="dietary_suggestion" jdbcType="LONGVARCHAR" property="dietarySuggestion" />
+    <result column="recommended_ingredients" jdbcType="VARCHAR" property="recommendedIngredients" />
+    <result column="solar_start_date" jdbcType="VARCHAR" property="solarStartDate" />
+    <result column="solar_end_date" jdbcType="VARCHAR" property="solarEndDate" />
+  </resultMap>
+  
+  <sql id="Base_Column_List">
+    id, name, term_season, health_tip, dietary_suggestion, recommended_ingredients, solar_start_date, solar_end_date
+  </sql>
+  
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from dic_solar_term
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  
+  <select id="selectAll" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from dic_solar_term
+  </select>
+  
+  <select id="selectByDate" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from dic_solar_term
+    where #{dateStr} between solar_start_date and solar_end_date
+    limit 1
+  </select>
+</mapper>
