@@ -40,6 +40,7 @@ public class UsersController {
         int status = usersService.register(users);
         if (status > 0) {
             result.put("code", 200);
+            result.put("data", users);
             result.put("msg", "注册成功");
         } else if (status == -1) {
             result.put("code", 400);

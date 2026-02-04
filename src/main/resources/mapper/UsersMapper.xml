@@ -41,7 +41,7 @@
       #{email,jdbcType=VARCHAR}, #{createdAt,jdbcType=TIMESTAMP}, #{updatedAt,jdbcType=TIMESTAMP}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.zxm.demo.entity.Users">
+  <insert id="insertSelective" parameterType="com.zxm.demo.entity.Users" useGeneratedKeys="true" keyProperty="id">
     insert into users
     <trim prefix="(" suffix=")" suffixOverrides=",">
       <if test="id != null">
