@@ -25,6 +25,6 @@
     inner join solar_terms_dish std on d.id = std.dish_id
     where std.term_id = #{termId}
     order by std.suitability_score desc
-    limit 10
+    limit #{limit}
   </select>
 </mapper>

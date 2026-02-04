@@ -8,8 +8,8 @@ import com.zxm.demo.service.SolarTermService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class SolarTermServiceImpl implements SolarTermService {
@@ -28,6 +28,23 @@ public class SolarTermServiceImpl implements SolarTermService {
 
     @Override
     public List<Dish> getRecommendedDishes(Integer termId) {
-        return solarTermDishMapper.selectDishesByTermId(termId);
+        List<Dish> allMatches = solarTermDishMapper.selectDishesByTermId(termId, 100); // Fetch more to allow grouping
+        
+        // Group by dishType or category for diversity
+        // Let's group by dishType first (热菜, 凉菜, 汤羹, etc.)
+        Map<String, List<Dish>> grouped = allMatches.stream()
+                .collect(Collectors.groupingBy(d -> d.getDishType() != null ? d.getDishType() : "其他"));
+        
+        List<Dish> diverseRecommendations = new ArrayList<>();
+        int limitPerType = 3;
+        
+        // Pick top N from each group to ensure variety
+        grouped.forEach((type, list) -> {
+            diverseRecommendations.addAll(list.stream()
+                    .limit(limitPerType)
+                    .collect(Collectors.toList()));
+        });
+        
+        return diverseRecommendations;
     }
 }

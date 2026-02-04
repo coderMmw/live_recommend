@@ -8,5 +8,5 @@ import java.util.List;
 
 @Mapper
 public interface SolarTermDishMapper {
-    List<Dish> selectDishesByTermId(@Param("termId") Integer termId);
+    List<Dish> selectDishesByTermId(@Param("termId") Integer termId, @Param("limit") Integer limit);
 }
