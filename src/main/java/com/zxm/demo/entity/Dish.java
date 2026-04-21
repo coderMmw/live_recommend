@@ -1,88 +1,58 @@
 package com.zxm.demo.entity;
 
-import lombok.Data;
 import java.io.Serializable;
 import java.util.Date;
 
 /**
  * 菜品实体类
  */
-@Data
 public class Dish implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    /**
-     * ID
-     */
     private Integer id;
-
-    /**
-     * 菜品类型
-     */
-    private String dishType;
-
-    /**
-     * 菜名
-     */
     private String name;
-
-    /**
-     * 主料
-     */
     private String mainIngredients;
-
-    /**
-     * 配料
-     */
     private String subIngredients;
-
-    /**
-     * 制作方法
-     */
     private String production;
-
-    /**
-     * 烹饪技巧
-     */
     private String cookSkill;
-
-    /**
-     * 营养功效
-     */
     private String nutritionalEfficacy;
-
-    /**
-     * 健康贴士
-     */
     private String healthTips;
-
-    /**
-     * 巧手妙招
-     */
     private String cookTips;
-
-    /**
-     * 举一反三
-     */
     private String cookExpand;
-
-    /**
-     * 典食趣话
-     */
     private String story;
-
-    /**
-     * 分类
-     */
     private String category;
-
-    /**
-     * 创建时间
-     */
+    private transient String categoryName;
     private Date createdAt;
-
-    /**
-     * 更新时间
-     */
     private Date updatedAt;
+
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getMainIngredients() { return mainIngredients; }
+    public void setMainIngredients(String mainIngredients) { this.mainIngredients = mainIngredients; }
+    public String getSubIngredients() { return subIngredients; }
+    public void setSubIngredients(String subIngredients) { this.subIngredients = subIngredients; }
+    public String getProduction() { return production; }
+    public void setProduction(String production) { this.production = production; }
+    public String getCookSkill() { return cookSkill; }
+    public void setCookSkill(String cookSkill) { this.cookSkill = cookSkill; }
+    public String getNutritionalEfficacy() { return nutritionalEfficacy; }
+    public void setNutritionalEfficacy(String nutritionalEfficacy) { this.nutritionalEfficacy = nutritionalEfficacy; }
+    public String getHealthTips() { return healthTips; }
+    public void setHealthTips(String healthTips) { this.healthTips = healthTips; }
+    public String getCookTips() { return cookTips; }
+    public void setCookTips(String cookTips) { this.cookTips = cookTips; }
+    public String getCookExpand() { return cookExpand; }
+    public void setCookExpand(String cookExpand) { this.cookExpand = cookExpand; }
+    public String getStory() { return story; }
+    public void setStory(String story) { this.story = story; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    public String getCategoryName() { return categoryName; }
+    public void setCategoryName(String categoryName) { this.categoryName = categoryName; }
+    public Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
+    public Date getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Date updatedAt) { this.updatedAt = updatedAt; }
 }

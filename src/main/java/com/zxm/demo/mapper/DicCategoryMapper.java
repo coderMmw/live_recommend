@@ -20,4 +20,6 @@ public interface DicCategoryMapper {
     int updateByPrimaryKey(DicCategory record);
 
     List<DicCategory> selectAll();
+
+    DicCategory findByCode(String code);
 }

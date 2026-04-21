@@ -1,44 +1,31 @@
 package com.zxm.demo.entity;
 
-import lombok.Data;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
  * 用户实体类
  */
-@Data
 public class Users implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    /**
-     * ID
-     */
     private Integer id;
-
-    /**
-     * 用户名
-     */
     private String username;
-
-    /**
-     * 密码
-     */
     private String password;
-
-    /**
-     * 邮箱
-     */
     private String email;
-
-    /**
-     * 创建时间
-     */
     private LocalDateTime createdAt;
-
-    /**
-     * 更新时间
-     */
     private LocalDateTime updatedAt;
+
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 }

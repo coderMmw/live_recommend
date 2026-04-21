@@ -48,4 +48,9 @@ public class DicCategoryServiceImpl implements DicCategoryService {
     public List<DicCategory> selectAll() {
         return dicCategoryMapper.selectAll();
     }
+
+    @Override
+    public DicCategory findByCode(String code) {
+        return dicCategoryMapper.findByCode(code);
+    }
 }
